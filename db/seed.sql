@@ -7,8 +7,8 @@ CREATE TABLE IF NOT EXISTS users (
 );
 
 INSERT INTO users (username, email, password, secret_flag) VALUES
-('alice', 'alice@example.com', 'alicepass', 'FLAG-PLACEHOLDER'),
-('bob', 'bob@example.com', 'bobpass', 'FLAG-PLACEHOLDER'),
-('charlie', 'charlie@example.com', 'charliepass', 'FLAG-PLACEHOLDER'),
-('dave', 'dave@example.com', 'davepass', 'FLAG-PLACEHOLDER'),
-('eve', 'eve@example.com', 'evepass', 'FLAG-PLACEHOLDER');
+('alice', 'alice@example.com', 'alicepass', '__FLAG_VALUE__'),
+('bob', 'bob@example.com', 'bobpass', '__FLAG_VALUE__'),
+('charlie', 'charlie@example.com', 'charliepass', '__FLAG_VALUE__'),
+('dave', 'dave@example.com', 'davepass', '__FLAG_VALUE__'),
+('eve', 'eve@example.com', 'evepass', '__FLAG_VALUE__');

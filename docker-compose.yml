@@ -6,14 +6,17 @@ services:
       MYSQL_DATABASE: labdb
       MYSQL_USER: labuser
       MYSQL_PASSWORD: labpass
+      SECRET_FLAG_VALUE: ${SECRET_FLAG_VALUE:-FLAG-STATIC-DEFAULT} # <-- ADDED: Allows flag value to be passed from host
     volumes:
       - db_data:/var/lib/mysql
-      - ./db/seed.sql:/docker-entrypoint-initdb.d/seed.sql:ro
+      - ./db/seed.sql:/docker-entrypoint-initdb.d/seed.sql.template:ro # <-- MODIFIED: Renamed destination to template
+      - ./db/00_set_flag.sh:/docker-entrypoint-initdb.d/00_set_flag.sh:ro # <-- ADDED: The script to perform substitution
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
       interval: 5s
       timeout: 5s
       retries: 10
+  # ... rest of file is unchanged
 
   web:
     build: ./web
